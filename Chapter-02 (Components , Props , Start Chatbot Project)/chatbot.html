@@ -169,7 +169,7 @@
         function ChatMassageData({ sandMassages }) {
 
             return (
-                <>
+                <div className="massage-container">
                     {sandMassages.map((ChatMassage) => {
                         return (
                             <ChatMassageHtml
@@ -179,7 +179,7 @@
                             />
                         )
                     })}
-                </>
+                </div>
             )
 
         }
@@ -210,9 +210,8 @@
 
             return (
                 <div className="App-container">
-                    <div className="massage-container">
+                    
                     <ChatMassageData sandMassages={sandMassages} />
-                    </div>
                     <ChatInput sandMassages={sandMassages} setMassageFunction={setMassageFunction} />
                 </div>
             )
