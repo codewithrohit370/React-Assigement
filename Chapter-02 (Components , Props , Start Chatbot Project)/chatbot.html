@@ -76,6 +76,11 @@
             scrollbar-width: none;
             flex-grow: 1;
         }
+
+        .loading-spinner{
+            height: 40px;
+            margin: -15px;
+        }
     </style>
 </head>
 
@@ -113,7 +118,7 @@
 
                 setMassageFunction([
                     ...newMassgae, {
-                        massage: "Loading...",
+                        massage: <img src="loading-spinner.gif" className="loading-spinner"/>,
                         sander: "robot",
                         id: crypto.randomUUID()
                     }
@@ -195,27 +200,7 @@
 
 
         function App() {
-            const [sandMassages, setMassageFunction] = React.useState([{
-                massage: "hello I want a help",
-                sander: "user",
-                id: "id1"
-            },
-            {
-                massage: "flip a coin",
-                sander: "robot",
-                id: "id2"
-            },
-            {
-                massage: "head is my",
-                sander: "user",
-                id: "id3"
-            },
-            {
-                massage: "i Lost",
-                sander: "robot",
-                id: "id4"
-            }
-            ]);
+            const [sandMassages, setMassageFunction] = React.useState([]);
 
             return (
                 <div className="App-container">
