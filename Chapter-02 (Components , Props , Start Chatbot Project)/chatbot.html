@@ -81,6 +81,11 @@
             height: 40px;
             margin: -15px;
         }
+
+        .WelcomeName{
+            color: gray;
+            text-align: center;
+        }
     </style>
 </head>
 
@@ -172,6 +177,13 @@
         }
 
         function ChatMassageData({ sandMassages }) {
+            if(sandMassages.length === 0){
+                return (
+                <div className="massage-container">
+                    <p className="WelcomeName">Welcome to the ChatBot project! Send a message using the textbox below.</p>
+                </div>
+            )
+            }
 
             let chatMessageRef = React.useRef(null)
 
