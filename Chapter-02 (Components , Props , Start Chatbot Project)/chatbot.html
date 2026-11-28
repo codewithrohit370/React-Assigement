@@ -3,6 +3,80 @@
 
 <head>
     <title>ChatBot</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .submit-btn{
+            background-color: rgb(25, 135, 84);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .input-section{
+            padding: 10px 20px;
+            border-radius: 10px;
+            flex-grow: 1;
+            border-width: 1px;
+            margin-right: 10px;
+            font-size: 15px;
+        }
+
+        .input-container{
+            display: flex;
+            margin-bottom: 40px;
+            margin-top: 10px;
+        }
+
+        .App-container{
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .massage-box-robot{
+            display: flex;
+            align-items: start;
+        }
+
+        .massage-box-user{
+            display: flex;
+            justify-content: end;
+            align-items: start;
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        .massage-box{
+            background-color: rgb(238, 238, 238);
+            padding: 15px 20px;
+            border-radius: 10px;
+            max-width: 300px;
+            margin-top: 0;
+            margin-bottom: 0;
+            margin-right: 10px;
+            margin-left: 10px;
+        }
+
+        .image{
+            width: 45px;
+        }
+
+        .massage-container{
+            overflow: scroll;
+            scrollbar-width: none;
+            flex-grow: 1;
+        }
+    </style>
 </head>
 
 <body>
@@ -68,10 +142,10 @@
 
 
             return (
-                <>
-                    <input type="text" placeholder="Sand Massage to ChatBot" size='40' onChange={saveInputText} value={inputText} onKeyDown={keyDown} />
-                    <button onClick={sandMassgae}>Submit</button>
-                </>
+                <div className="input-container">
+                    <input type="text" placeholder="Sand Massage to ChatBot" className="input-section" onChange={saveInputText} value={inputText} onKeyDown={keyDown} />
+                    <button onClick={sandMassgae} className="submit-btn">Submit</button>
+                </div>
             )
         }
 
@@ -80,13 +154,15 @@
             const { sander } = props;
 
             return (
-
-                <div>
-                    {sander === 'robot' && <img src="robot.png" width="50" />}
+            
+                <div className={sander === 'robot' ? "massage-box-robot":"massage-box-user"}>
+                    {sander === 'robot' && <img src="robot.png" className="image" />}
+                    <div className="massage-box">
                     {massage}
-                    {sander === 'user' && <img src="user.png" width="50" />}
-
+                    </div>
+                    {sander === 'user' && <img src="user.png" className="image" />}
                 </div>
+               
             )
         }
 
@@ -133,10 +209,12 @@
             ]);
 
             return (
-                <>
-                    <ChatInput sandMassages={sandMassages} setMassageFunction={setMassageFunction} />
+                <div className="App-container">
+                    <div className="massage-container">
                     <ChatMassageData sandMassages={sandMassages} />
-                </>
+                    </div>
+                    <ChatInput sandMassages={sandMassages} setMassageFunction={setMassageFunction} />
+                </div>
             )
         }
 
