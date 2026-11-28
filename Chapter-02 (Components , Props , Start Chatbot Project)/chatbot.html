@@ -113,7 +113,7 @@
 
                 setMassageFunction([
                     ...newMassgae, {
-                        massage: "Loading",
+                        massage: "Loading...",
                         sander: "robot",
                         id: crypto.randomUUID()
                     }
@@ -168,8 +168,17 @@
 
         function ChatMassageData({ sandMassages }) {
 
+            let chatMessageRef = React.useRef(null)
+
+            React.useEffect(()=>{
+                let chatMessageElm = chatMessageRef.current
+                if(chatMessageElm){
+                    chatMessageElm.scrollTop = chatMessageElm.scrollHeight;
+                }
+            } , [sandMassages])
+
             return (
-                <div className="massage-container">
+                <div className="massage-container" ref={chatMessageRef}>
                     {sandMassages.map((ChatMassage) => {
                         return (
                             <ChatMassageHtml
