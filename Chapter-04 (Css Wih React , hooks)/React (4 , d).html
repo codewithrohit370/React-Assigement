@@ -2,7 +2,31 @@
 <html>
 
 <head>
-  <title>React Basics</title>
+  <title>Assigement</title>
+  <style>
+    .body{
+        padding: 20px;
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .inputBox{
+        padding: 10px 20px;
+        border-radius: 10px;
+        border:1px solid gray ;
+        margin-bottom: 10px;
+    }
+
+    .LoginBtn{
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 12px;
+        margin-right: 10px;
+        color: white;
+        background-color: rgb(0, 99, 228);
+        border: none;
+    }
+  </style>
 </head>
 
 <body>
@@ -12,14 +36,48 @@
   <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
 
   <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
   <script type="text/babel">
 
-    function App(){
-        return <h1>Hello</h1>
+    function LoginForm() {
+       let [isInputShow , setInputFiled] = React.useState(false)
+       
+       function ShowHidePassWord(){
+        if(isInputShow){
+            setInputFiled(false)
+        }else{
+            setInputFiled(true)
+        }
+       }
+
+      return (
+        <>
+          <div>
+            <input type="text" placeholder="Email" className="inputBox" />
+          </div>
+
+          <div>
+            <input type={isInputShow ? "password":"text"} placeholder="Password" className="inputBox"/>
+            <button onClick={ShowHidePassWord}>{isInputShow ? "Show":"Hide"}</button>
+          </div>
+          <button className="LoginBtn">Login</button>
+          <button className="LoginBtn">Sign Up</button>
+        </>
+      )
+    }
+
+
+    function App() {
+      return (
+        <>
+          <p>Hello , Welcome to My Website</p>
+          <LoginForm />
+        </>
+      )
     }
 
     const container = document.querySelector('.js-container');
-    ReactDOM.createRoot(container).render(<App/>);
+    ReactDOM.createRoot(container).render(<App />);
   </script>
 </body>
 
