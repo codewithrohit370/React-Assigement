@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding: 20px;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .Btn{
+            background-color: rgb(25 ,135 ,84);
+            color: white;
+            border: none;
+            padding: 10px 20px ;
+            border-radius: 10px;
+        }
+
+        .OffBtn{
+            background-color: rgb(220 ,53 ,69);
+            color: white;
+            border: none;
+            padding: 10px 20px ;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+    
+    function App(){
+        let [isbtnOn , setBtn] = React.useState(false)
+
+        function clickBtn(){
+            if(isbtnOn){
+                setBtn(false)
+            }else{
+                setBtn(true)
+            }
+        }
+
+        return (
+           <button className={isbtnOn == true ? "Btn": "OffBtn"} onClick={clickBtn}>{isbtnOn == true ? "On":"OFF" }</button>
+        )
+    }
+
+    const container = document.querySelector('.js-container');
+    ReactDOM.createRoot(container).render(<App/>);
+  </script>
+
+</body>
+</html>
