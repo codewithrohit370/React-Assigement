@@ -3,6 +3,28 @@
 
 <head>
     <title>ChatBot</title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            background-color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        
+        .styleBtn{
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            margin-right: 10px;
+            color: white;
+            font-size: 15px;
+            background-color: rgb(25 , 135 , 84);
+            cursor: pointer;
+        }
+    </style>
 </head>
 
 <body>
@@ -53,11 +75,12 @@
                     <button 
                         onClick={increseCount}
                         ref={btn}
+                        className='styleBtn'
                         > 
-                        Clicked {count}{count == 1  ? "Time" : "Times"}
+                        Clicked {count} {count == 1  ? "Time" : "Times"}
                     </button>
-                    <button onClick={reset}>Reset</button>
-                    <button onClick={autoClick}>{AutoClick ? "Stop Click":"Auto Click"}</button>
+                    <button onClick={reset} className='styleBtn'>Reset</button>
+                    <button onClick={autoClick} className='styleBtn'>{AutoClick ? "Stop Click":"Auto Click"}</button>
                 </>
             )
         }

@@ -176,7 +176,21 @@
             )
         }
 
+        function useAutoScroll(dependencies){
+             let containerRef = React.useRef(null)
+
+            React.useEffect(()=>{
+                let chatMessageElm = containerRef.current;
+                if(chatMessageElm){
+                    chatMessageElm.scrollTop = chatMessageElm.scrollHeight;
+                }
+            } , [dependencies])
+
+            return containerRef
+        }
+
         function ChatMassageData({ sandMassages }) {
+            let chatMessageRef = useAutoScroll([sandMassages])
             if(sandMassages.length === 0){
                 return (
                 <div className="massage-container">
@@ -185,14 +199,7 @@
             )
             }
 
-            let chatMessageRef = React.useRef(null)
-
-            React.useEffect(()=>{
-                let chatMessageElm = chatMessageRef.current
-                if(chatMessageElm){
-                    chatMessageElm.scrollTop = chatMessageElm.scrollHeight;
-                }
-            } , [sandMassages])
+           
 
             return (
                 <div className="massage-container" ref={chatMessageRef}>
