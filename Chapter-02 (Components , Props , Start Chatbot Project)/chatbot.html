@@ -4,13 +4,13 @@
 <head>
     <title>ChatBot</title>
     <style>
-        body{
+        body {
             margin: 0;
             padding: 0;
             font-family: Arial, Helvetica, sans-serif;
         }
 
-        .submit-btn{
+        .submit-btn {
             background-color: rgb(25, 135, 84);
             color: white;
             padding: 10px 20px;
@@ -20,7 +20,7 @@
             cursor: pointer;
         }
 
-        .input-section{
+        .input-section {
             padding: 10px 20px;
             border-radius: 10px;
             flex-grow: 1;
@@ -29,13 +29,13 @@
             font-size: 15px;
         }
 
-        .input-container{
+        .input-container {
             display: flex;
             margin-bottom: 40px;
             margin-top: 10px;
         }
 
-        .App-container{
+        .App-container {
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
@@ -43,12 +43,13 @@
             flex-direction: column;
             height: 100vh;
         }
-        .massage-box-robot{
+
+        .massage-box-robot {
             display: flex;
             align-items: start;
         }
 
-        .massage-box-user{
+        .massage-box-user {
             display: flex;
             justify-content: end;
             align-items: start;
@@ -56,7 +57,7 @@
             margin-top: 10px;
         }
 
-        .massage-box{
+        .massage-box {
             background-color: rgb(238, 238, 238);
             padding: 15px 20px;
             border-radius: 10px;
@@ -67,22 +68,22 @@
             margin-left: 10px;
         }
 
-        .image{
+        .image {
             width: 45px;
         }
 
-        .massage-container{
+        .massage-container {
             overflow: scroll;
             scrollbar-width: none;
             flex-grow: 1;
         }
 
-        .loading-spinner{
+        .loading-spinner {
             height: 40px;
             margin: -15px;
         }
 
-        .WelcomeName{
+        .WelcomeName {
             color: gray;
             text-align: center;
         }
@@ -100,14 +101,14 @@
 
         function ChatInput({ sandMassages, setMassageFunction }) {
             const [inputText, setInputText] = React.useState('')
-            const [isLoading , setLoading] = React.useState(false)
+            const [isLoading, setLoading] = React.useState(false)
 
             function saveInputText(event) {
                 setInputText(event.target.value)
             }
 
             async function sandMassgae() {
-                if(isLoading || inputText === ''){
+                if (isLoading || inputText === '') {
                     return;
                 }
                 setLoading(true)
@@ -123,12 +124,12 @@
 
                 setMassageFunction([
                     ...newMassgae, {
-                        massage: <img src="loading-spinner.gif" className="loading-spinner"/>,
+                        massage: <img src="loading-spinner.gif" className="loading-spinner" />,
                         sander: "robot",
                         id: crypto.randomUUID()
                     }
                 ])
-                
+
                 const response = await Chatbot.getResponseAsync(inputText)
                 setMassageFunction([
                     ...newMassgae, {
@@ -142,10 +143,10 @@
 
             }
 
-            function keyDown(event){
-                if (event.key == "Enter"){
+            function keyDown(event) {
+                if (event.key == "Enter") {
                     sandMassgae();
-                }else if(event.key == "Escape"){
+                } else if (event.key == "Escape") {
                     setInputText("")
                 }
             }
@@ -164,42 +165,42 @@
             const { sander } = props;
 
             return (
-            
-                <div className={sander === 'robot' ? "massage-box-robot":"massage-box-user"}>
+
+                <div className={sander === 'robot' ? "massage-box-robot" : "massage-box-user"}>
                     {sander === 'robot' && <img src="robot.png" className="image" />}
                     <div className="massage-box">
-                    {massage}
+                        {massage}
                     </div>
                     {sander === 'user' && <img src="user.png" className="image" />}
                 </div>
-               
+
             )
         }
 
-        function useAutoScroll(dependencies){
-             let containerRef = React.useRef(null)
+        function useAutoScroll(dependencies) {
+            let containerRef = React.useRef(null)
 
-            React.useEffect(()=>{
+            React.useEffect(() => {
                 let chatMessageElm = containerRef.current;
-                if(chatMessageElm){
+                if (chatMessageElm) {
                     chatMessageElm.scrollTop = chatMessageElm.scrollHeight;
                 }
-            } , [dependencies])
+            }, [dependencies])
 
             return containerRef
         }
 
         function ChatMassageData({ sandMassages }) {
             let chatMessageRef = useAutoScroll([sandMassages])
-            if(sandMassages.length === 0){
+            if (sandMassages.length === 0) {
                 return (
-                <div className="massage-container">
-                    <p className="WelcomeName">Welcome to the ChatBot project! Send a message using the textbox below.</p>
-                </div>
-            )
+                    <div className="massage-container">
+                        <p className="WelcomeName">Welcome to the ChatBot project! Send a message using the textbox below.</p>
+                    </div>
+                )
             }
 
-           
+
 
             return (
                 <div className="massage-container" ref={chatMessageRef}>
@@ -223,7 +224,7 @@
 
             return (
                 <div className="App-container">
-                    
+
                     <ChatMassageData sandMassages={sandMassages} />
                     <ChatInput sandMassages={sandMassages} setMassageFunction={setMassageFunction} />
                 </div>
