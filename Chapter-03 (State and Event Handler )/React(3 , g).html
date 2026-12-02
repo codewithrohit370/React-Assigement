@@ -14,24 +14,24 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
 
-        function App(){
-            let [inputText , setText] = React.useState("")
+        function App() {
+            let [inputText, setText] = React.useState("")
 
-            function ShowText(event){
+            function ShowText(event) {
                 setText(event.target.value)
             }
 
-            function resetText(){
+            function resetText() {
                 setText("")
             }
 
-            function ExampleText(){
+            function ExampleText() {
                 setText("Rohit");
             }
 
             return (
                 <>
-                    <input type="text" placeholder="Enter Any thing" onChange={ShowText} value={inputText}/>
+                    <input type="text" placeholder="Enter Any thing" onChange={ShowText} value={inputText} />
                     <p>{inputText}</p>
                     <button onClick={resetText}>Reset</button>
                     <button onClick={ExampleText}>Example</button>
@@ -44,4 +44,4 @@
     </script>
 </body>
 
-</html>    
+</html>
