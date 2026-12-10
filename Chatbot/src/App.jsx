@@ -1,122 +1,134 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useState , useRef , useEffect} from 'react'
+import { Chatbot} from 'supersimpledev'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+  function ChatInput({ sandMassages, setMassageFunction }) {
+            const [inputText, setInputText] = useState('')
+            const [isLoading, setLoading] = useState(false)
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+            function saveInputText(event) {
+                setInputText(event.target.value)
+            }
 
-      <div className="ticks"></div>
+            async function sandMassgae() {
+                if (isLoading || inputText === '') {
+                    return;
+                }
+                setLoading(true)
+                setInputText('')
+                const newMassgae = [
+                    ...sandMassages, {
+                        massage: inputText,
+                        sander: "user",
+                        id: crypto.randomUUID()
+                    }
+                ]
+                setMassageFunction(newMassgae)
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+                setMassageFunction([
+                    ...newMassgae, {
+                        massage: <img src="loading-spinner.gif" className="loading-spinner" />,
+                        sander: "robot",
+                        id: crypto.randomUUID()
+                    }
+                ])
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
+                const response = await Chatbot.getResponseAsync(inputText)
+                setMassageFunction([
+                    ...newMassgae, {
+                        massage: response,
+                        sander: "robot",
+                        id: crypto.randomUUID()
+                    }
+                ])
+
+                setLoading(false)
+
+            }
+
+            function keyDown(event) {
+                if (event.key == "Enter") {
+                    sandMassgae();
+                } else if (event.key == "Escape") {
+                    setInputText("")
+                }
+            }
+
+
+            return (
+                <div className="input-container">
+                    <input type="text" placeholder="Sand Massage to ChatBot" className="input-section" onChange={saveInputText} value={inputText} onKeyDown={keyDown} />
+                    <button onClick={sandMassgae} className="submit-btn">Submit</button>
+                </div>
+            )
+        }
+
+        function ChatMassageHtml(props) {
+            const { massage } = props;
+            const { sander } = props;
+
+            return (
+
+                <div className={sander === 'robot' ? "massage-box-robot" : "massage-box-user"}>
+                    {sander === 'robot' && <img src="robot.png" className="image" />}
+                    <div className="massage-box">
+                        {massage}
+                    </div>
+                    {sander === 'user' && <img src="user.png" className="image" />}
+                </div>
+
+            )
+        }
+
+        function useAutoScroll(dependencies) {
+            let containerRef = useRef(null)
+
+            useEffect(() => {
+                let chatMessageElm = containerRef.current;
+                if (chatMessageElm) {
+                    chatMessageElm.scrollTop = chatMessageElm.scrollHeight;
+                }
+            }, [dependencies])
+
+            return containerRef
+        }
+
+        function ChatMassageData({ sandMassages }) {
+            let chatMessageRef = useAutoScroll([sandMassages])
+            if (sandMassages.length === 0) {
+                return (
+                    <div className="massage-container">
+                        <p className="WelcomeName">Welcome to the ChatBot project! Send a message using the textbox below.</p>
+                    </div>
+                )
+            }
+
+            return (
+                <div className="massage-container" ref={chatMessageRef}>
+                    {sandMassages.map((ChatMassage) => {
+                        return (
+                            <ChatMassageHtml
+                                massage={ChatMassage.massage}
+                                sander={ChatMassage.sander}
+                                key={ChatMassage.id}
+                            />
+                        )
+                    })}
+                </div>
+            )
+
+        }
+
+
+ function App() {
+            const [sandMassages, setMassageFunction] = useState([]);
+
+            return (
+                <div className="App-container">
+                    <ChatMassageData sandMassages={sandMassages} />
+                    <ChatInput sandMassages={sandMassages} setMassageFunction={setMassageFunction} />
+                </div>
+            )
+        }
 
 export default App
