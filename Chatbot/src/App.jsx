@@ -1,5 +1,8 @@
 import { useState , useRef , useEffect} from 'react'
 import { Chatbot} from 'supersimpledev'
+import robotimagefile from './assets/robot.png'
+import userimagefile from './assets/user.png'
+import loader from './assets/loading-spinner.gif'
 import './App.css'
 
   function ChatInput({ sandMassages, setMassageFunction }) {
@@ -27,7 +30,7 @@ import './App.css'
 
                 setMassageFunction([
                     ...newMassgae, {
-                        massage: <img src="loading-spinner.gif" className="loading-spinner" />,
+                        massage: <img src={loader} className="loading-spinner" />,
                         sander: "robot",
                         id: crypto.randomUUID()
                     }
@@ -70,11 +73,11 @@ import './App.css'
             return (
 
                 <div className={sander === 'robot' ? "massage-box-robot" : "massage-box-user"}>
-                    {sander === 'robot' && <img src="robot.png" className="image" />}
+                    {sander === 'robot' && <img src={robotimagefile} className="image" />}
                     <div className="massage-box">
                         {massage}
                     </div>
-                    {sander === 'user' && <img src="user.png" className="image" />}
+                    {sander === 'user' && <img src={userimagefile} className="image" />}
                 </div>
 
             )
