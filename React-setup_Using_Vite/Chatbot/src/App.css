@@ -1,0 +1,77 @@
+        .submit-btn {
+            background-color: rgb(25, 135, 84);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .input-section {
+            padding: 10px 20px;
+            border-radius: 10px;
+            flex-grow: 1;
+            border-width: 1px;
+            margin-right: 10px;
+            font-size: 15px;
+        }
+
+        .input-container {
+            display: flex;
+            margin-bottom: 40px;
+            margin-top: 10px;
+        }
+
+        .App-container {
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .massage-box-robot {
+            display: flex;
+            align-items: start;
+        }
+
+        .massage-box-user {
+            display: flex;
+            justify-content: end;
+            align-items: start;
+            margin-bottom: 10px;
+            margin-top: 10px;
+        }
+
+        .massage-box {
+            background-color: rgb(238, 238, 238);
+            padding: 15px 20px;
+            border-radius: 10px;
+            max-width: 300px;
+            margin-top: 0;
+            margin-bottom: 0;
+            margin-right: 10px;
+            margin-left: 10px;
+        }
+
+        .image {
+            width: 45px;
+        }
+
+        .massage-container {
+            overflow: scroll;
+            scrollbar-width: none;
+            flex-grow: 1;
+        }
+
+        .loading-spinner {
+            height: 40px;
+            margin: -15px;
+        }
+
+        .WelcomeName {
+            color: gray;
+            text-align: center;
+        }
