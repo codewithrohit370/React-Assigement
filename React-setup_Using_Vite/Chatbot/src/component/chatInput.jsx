@@ -6,6 +6,10 @@ import loader from '../assets/loading-spinner.gif'
             const [inputText, setInputText] = useState('')
             const [isLoading, setLoading] = useState(false)
 
+            function ClearChatBox(){
+                setMassageFunction([]);
+            }
+
             function saveInputText(event) {
                 setInputText(event.target.value)
             }
@@ -59,6 +63,7 @@ import loader from '../assets/loading-spinner.gif'
                 <div className="input-container">
                     <input type="text" placeholder="Sand Massage to ChatBot" className="input-section" onChange={saveInputText} value={inputText} onKeyDown={keyDown} />
                     <button onClick={sandMassgae} className="submit-btn">Submit</button>
+                    <button onClick={ClearChatBox} className="clear-btn">Clear</button>
                 </div>
             )
         }
