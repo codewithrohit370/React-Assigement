@@ -1,0 +1,22 @@
+.PageContainer{
+    margin-top: 60px;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.PageContainer img{
+    width: 30%;
+}
+
+.PageContainer p{
+    font-size: 34px;
+    font-weight: bolder;
+}
+
+@media (max-width:500px) {
+    .PageContainer p{
+        font-size: 16px;
+    }
+}
