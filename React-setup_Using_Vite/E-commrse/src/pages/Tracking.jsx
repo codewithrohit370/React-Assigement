@@ -1,19 +1,22 @@
 
-import './tracking.css'
-import { Header } from '../components/header';
+import './Tracking.css'
+import { Header } from '../components/Header';
+import { Link } from 'react-router';
 
 export  function TrackingPage() {
     return (
         <>
+        <link rel="icon" type="image/svg+xml" href="tracking-favicon.png" />
+
         <title>Tracking</title>
 
            <Header/>
 
             <div class="tracking-page">
                 <div class="order-tracking">
-                    <a class="back-to-orders-link link-primary" href="/order">
+                    <Link class="back-to-orders-link link-primary" to="/order">
                         View all orders
-                    </a>
+                    </Link>
 
                     <div class="delivery-date">
                         Arriving on Monday, June 13

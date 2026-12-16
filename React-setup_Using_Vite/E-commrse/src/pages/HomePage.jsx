@@ -1,10 +1,12 @@
 import './HomePage.css'
-import { Header } from '../components/header';
+import { Header } from '../components/Header';
 
  
  export function HomePage() {
     return (
         <>
+        <link rel="icon" type="image/svg+xml" href="home-favicon.png" />
+
         <title>E-commerse</title>
   
             <Header/>
