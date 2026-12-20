@@ -1,6 +1,7 @@
 import axios from 'axios'
 import './HomePage.css';
 import { useEffect , useState} from 'react';
+import { formateMoney } from '../utils/money';
 import { Header } from '../components/Header';
 
 
@@ -49,7 +50,7 @@ export function HomePage({ cart }) {
                                     </div>
 
                                     <div className="product-price">
-                                        ${(product.priceCents / 100).toFixed(2)}
+                                            ${formateMoney(product.priceCents)}
                                     </div>
 
                                     <div className="product-quantity-container">
