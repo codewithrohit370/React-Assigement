@@ -2,14 +2,14 @@ import { Link } from 'react-router';
 import './Order.css'
 import { Header } from '../components/Header';
 
-export    function OrderPage() {
+export    function OrderPage({cart}) {
     return (
         <>
         <link rel="icon" type="image/svg+xml" href="orders-favicon.png" />
 
         <title>Order</title>
 
-            <Header/>
+            <Header cart={cart}/>
 
             <div className="orders-page">
                 <div className="page-title">Your Orders</div>
