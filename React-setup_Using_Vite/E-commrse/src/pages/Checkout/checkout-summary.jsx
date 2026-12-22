@@ -1,5 +1,6 @@
 import dayjs from 'dayjs'
 import { formateMoney } from '../../utils/money';
+import { DeliveryOption } from './delivary-option';
 
 
 export function CheckoutSummary({cart , deliveryOptions}) {
@@ -41,37 +42,7 @@ export function CheckoutSummary({cart , deliveryOptions}) {
                                 </div>
                             </div>
 
-                            <div className="delivery-options">
-                                <div className="delivery-options-title">
-                                    Choose a delivery option:
-                                </div>
-                                {deliveryOptions.map((deliveryOption) => {
-
-                                    let priceString = 'FREE Shipping';
-
-                                    if (deliveryOption.priceCents > 0) {
-                                        priceString = `$${formateMoney(deliveryOption.priceCents)} - Shipping`;
-                                    }
-
-                                    return (
-                                        <div key={deliveryOption.id} className="delivery-option">
-                                            <input type="radio"
-                                                checked={deliveryOption.id === cartItem.deliveryOptionId}
-                                                className="delivery-option-input"
-                                                name={`delivery-option-${cartItem.productId}`} />
-                                            <div>
-                                                <div className="delivery-option-date">
-                                                    {dayjs(deliveryOption.estimatedDeliveryTimeMs).format('dddd, MMMM D')}
-                                                </div>
-                                                <div className="delivery-option-price">
-                                                    {priceString}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    )
-                                })}
-
-                            </div>
+                           <DeliveryOption deliveryOptions={deliveryOptions} cartItem={cartItem}/>
                         </div>
                     </div>
                 )

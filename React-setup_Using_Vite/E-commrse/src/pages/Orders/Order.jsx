@@ -1,10 +1,10 @@
 import { Link } from 'react-router';
 import './Order.css'
-import { Header } from '../components/Header';
+import { Header } from '../../components/Header';
 import { Fragment, useEffect, useState } from 'react';
 import axios from 'axios';
 import dayjs from 'dayjs';
-import { formateMoney } from '../utils/money';
+import { formateMoney } from '../../utils/money';
 
 export function OrderPage({ cart }) {
     const [orderDetils, setOrderDetils] = useState([])
