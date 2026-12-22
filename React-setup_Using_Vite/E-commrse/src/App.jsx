@@ -1,5 +1,4 @@
-import './App.css'
-import { HomePage } from './pages/HomePage'
+import { HomePage } from './pages/home/HomePage'
 import { CheckoutPage } from './pages/Checkout/Checkout'
 import { OrderPage } from './pages/Order'
 import { TrackingPage } from './pages/Tracking'
