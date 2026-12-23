@@ -29,7 +29,7 @@ export function OrderDetilsGrid({order}) {
                         </div>
 
                         <div className="product-actions">
-                            <Link to="/Tracking">
+                            <Link to={`/Tracking/${order.id}/${product.product.id}`}>
                                 <button className="track-package-button button-secondary">
                                     Track package
                                 </button>

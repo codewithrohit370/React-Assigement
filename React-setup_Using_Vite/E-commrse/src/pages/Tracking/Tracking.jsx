@@ -2,15 +2,41 @@
 import './Tracking.css'
 import { Header } from '../../components/Header';
 import { Link } from 'react-router';
+import { useParams } from 'react-router';
+import axios from 'axios';
+import { useEffect, useState } from 'react';
+import dayjs from 'dayjs';
 
-export  function TrackingPage({cart}) {
+export function TrackingPage({ cart }) {
+    const { orderId, productId } = useParams()
+    const [ order, setOrder ] = useState(null)
+
+    useEffect(() => {
+        const fatchData = async () => {
+            const response = await axios.get(`/api/orders/${orderId}?expand=products`)
+            setOrder(response.data)
+        }
+
+        fatchData();
+    }, [orderId])
+
+    if (!order) {
+        return null;
+    }
+
+    const orderProduct = order.products.find((orderProduct) => {
+        return orderProduct.productId === productId;
+    });
+
+    console.log(orderProduct)
+
     return (
         <>
-        <link rel="icon" type="image/svg+xml" href="tracking-favicon.png" />
+            <link rel="icon" type="image/svg+xml" href="tracking-favicon.png" />
 
-        <title>Tracking</title>
+            <title>Tracking</title>
 
-           <Header cart={cart}/>
+            <Header cart={cart} />
 
             <div class="tracking-page">
                 <div class="order-tracking">
@@ -19,18 +45,18 @@ export  function TrackingPage({cart}) {
                     </Link>
 
                     <div class="delivery-date">
-                        Arriving on Monday, June 13
+                        Arriving on {dayjs(orderProduct.estimatedDeliveryTimeMs).format('MMMM D')}
                     </div>
 
                     <div class="product-info">
-                        Black and Gray Athletic Cotton Socks - 6 Pairs
+                        {orderProduct.product.name}
                     </div>
 
                     <div class="product-info">
-                        Quantity: 1
+                        Quantity: {orderProduct.quantity}
                     </div>
 
-                    <img class="product-image" src="images/products/athletic-cotton-socks-6-pairs.jpg" />
+                    <img class="product-image" src={orderProduct.product.image} />
 
                     <div class="progress-labels-container">
                         <div class="progress-label">
