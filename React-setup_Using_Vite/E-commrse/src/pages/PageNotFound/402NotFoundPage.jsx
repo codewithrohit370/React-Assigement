@@ -1,13 +1,14 @@
 import { Header } from "../../components/Header"
 import './402NotFoundPage.css'
+import notFoundImage from '../../assets/images.jfif';
 
-export function NotFoundPage(){
+export function NotFoundPage({cart}){
     return (
         <>
-            <Header/>
+            <Header cart={cart}/>
 
             <div className="PageContainer">
-                <img src="images.jfif" />
+                <img src={notFoundImage} />
                 <p>Page Not Found</p>
             </div>
         </>
