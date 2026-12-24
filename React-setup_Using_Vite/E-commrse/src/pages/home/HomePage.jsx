@@ -6,7 +6,7 @@ import { ProductGrid } from './Product-Grid';
 import { Header } from '../../components/Header';
 
 
-export function HomePage({ cart }) {
+export function HomePage({ cart , fatchAppData }) {
     const [products, setProducts] = useState([]);
 
 
@@ -31,7 +31,7 @@ export function HomePage({ cart }) {
             <Header cart={cart} />
 
             <div className="home-page">
-                <ProductGrid products={products} />
+                <ProductGrid products={products} fatchAppData={fatchAppData} />
             </div>
         </>
     );
