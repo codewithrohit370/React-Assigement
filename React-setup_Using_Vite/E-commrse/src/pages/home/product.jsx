@@ -4,6 +4,7 @@ import { formateMoney } from "../../utils/money";
 
 export function Product({ product, fatchAppData }) {
     const [quantity, setQuantity] = useState(1);
+    const [AddedMessage , setAddedMessage ] = useState(false)
 
     const postCartData = async () => {
         await axios.post('/api/cart-items', {
@@ -12,6 +13,10 @@ export function Product({ product, fatchAppData }) {
         })
 
         await fatchAppData();
+        setAddedMessage(true)
+        setTimeout(()=>{
+            setAddedMessage(false)
+        },2000)
     }
 
     const selectQuanity = (event) => {
@@ -59,7 +64,7 @@ export function Product({ product, fatchAppData }) {
 
             <div className="product-spacer"></div>
 
-            <div className="added-to-cart">
+            <div className="added-to-cart" style={{opacity: AddedMessage ? 1 : 0}}>
                 <img src="images/icons/checkmark.png" />
                 Added
             </div>

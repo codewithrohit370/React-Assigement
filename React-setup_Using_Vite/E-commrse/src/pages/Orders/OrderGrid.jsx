@@ -1,7 +1,7 @@
 import { OrderHeader } from "./orderHeader";
 import { OrderDetilsGrid } from "./orderDetailsGrid";
 
-export function OrderGrid({orderDetils}) {
+export function OrderGrid({orderDetils , fatchAppData}) {
     return (
         <div className="orders-grid">
             {orderDetils.map((order) => {
@@ -10,7 +10,7 @@ export function OrderGrid({orderDetils}) {
 
                        <OrderHeader order={order}/>
 
-                        <OrderDetilsGrid order={order}/>
+                        <OrderDetilsGrid order={order} fatchAppData={fatchAppData}/>
                     </div>
                 )
             })}

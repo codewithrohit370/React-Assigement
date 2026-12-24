@@ -6,20 +6,28 @@ import { CheckoutHeader } from './Checkout-Header'
 import { CheckoutPaymentSummary } from './checkout-payment-summary'
 
 
-export function CheckoutPage({ cart , fatchAppData }) {
+export function CheckoutPage({ cart, fatchAppData }) {
     const [deliveryOptions, setDeliveryOptions] = useState([])
     const [paymentSummary, setPaymentSummary] = useState(null)
 
     useEffect(() => {
-        const FatchCheckoutData = async () =>{
-            let response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
-            setDeliveryOptions(response.data) 
-        
-            response = await axios.get('/api/payment-summary')
-            setPaymentSummary(response.data)
+        const FatchCheckoutData = async () => {
+            const response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
+            setDeliveryOptions(response.data)
+
+
         }
-        
+
         FatchCheckoutData();
+    }, [cart])
+
+    useEffect(() => {
+        const fatchpaymentData = async ()=>{
+         const response = await axios.get('/api/payment-summary')
+        setPaymentSummary(response.data)
+        }
+        fatchpaymentData();
+        
     }, [cart])
 
     return (
@@ -36,7 +44,7 @@ export function CheckoutPage({ cart , fatchAppData }) {
                 <div className="checkout-grid">
                     <CheckoutSummary deliveryOptions={deliveryOptions} cart={cart} fatchAppData={fatchAppData} />
 
-                    <CheckoutPaymentSummary paymentSummary={paymentSummary} fatchAppData={fatchAppData}/>
+                    <CheckoutPaymentSummary paymentSummary={paymentSummary} fatchAppData={fatchAppData} />
                 </div>
             </div>
 

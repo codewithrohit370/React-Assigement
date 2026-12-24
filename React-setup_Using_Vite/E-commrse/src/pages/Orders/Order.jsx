@@ -5,7 +5,7 @@ import axios from 'axios';
 import { OrderGrid } from './OrderGrid';
 
 
-export function OrderPage({ cart }) {
+export function OrderPage({ cart , fatchAppData }) {
     const [orderDetils, setOrderDetils] = useState([])
 
     useEffect(() => {
@@ -28,7 +28,7 @@ export function OrderPage({ cart }) {
             <div className="orders-page">
                 <div className="page-title">Your Orders</div>
 
-                <OrderGrid orderDetils={orderDetils}/>
+                <OrderGrid orderDetils={orderDetils} fatchAppData={fatchAppData}/>
             </div>
         </>
     )
