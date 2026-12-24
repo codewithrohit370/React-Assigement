@@ -6,7 +6,7 @@ import { CheckoutHeader } from './Checkout-Header'
 import { CheckoutPaymentSummary } from './checkout-payment-summary'
 
 
-export function CheckoutPage({ cart }) {
+export function CheckoutPage({ cart , fatchAppData }) {
     const [deliveryOptions, setDeliveryOptions] = useState([])
     const [paymentSummary, setPaymentSummary] = useState(null)
 
@@ -20,7 +20,7 @@ export function CheckoutPage({ cart }) {
         }
         
         FatchCheckoutData();
-    }, [])
+    }, [cart])
 
     return (
         <>
@@ -34,7 +34,7 @@ export function CheckoutPage({ cart }) {
                 <div className="page-title">Review your order</div>
 
                 <div className="checkout-grid">
-                    <CheckoutSummary deliveryOptions={deliveryOptions} cart={cart} />
+                    <CheckoutSummary deliveryOptions={deliveryOptions} cart={cart} fatchAppData={fatchAppData} />
 
                     <CheckoutPaymentSummary paymentSummary={paymentSummary}/>
                 </div>
