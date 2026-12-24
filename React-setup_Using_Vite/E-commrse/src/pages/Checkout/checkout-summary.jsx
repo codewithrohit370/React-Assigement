@@ -15,7 +15,7 @@ export function CheckoutSummary({cart , deliveryOptions , fatchAppData}) {
                         <DeliveryDate cartItem={cartItem} deliveryOptions={deliveryOptions}/>
 
                         <div className="cart-item-details-grid">
-                            <CartItemDetails cartItem={cartItem}/>
+                            <CartItemDetails cartItem={cartItem} fatchAppData={fatchAppData}/>
 
                            <DeliveryOption deliveryOptions={deliveryOptions} cartItem={cartItem} fatchAppData={fatchAppData}/>
                         </div>

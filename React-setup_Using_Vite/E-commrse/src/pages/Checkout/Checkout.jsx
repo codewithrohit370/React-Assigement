@@ -36,7 +36,7 @@ export function CheckoutPage({ cart , fatchAppData }) {
                 <div className="checkout-grid">
                     <CheckoutSummary deliveryOptions={deliveryOptions} cart={cart} fatchAppData={fatchAppData} />
 
-                    <CheckoutPaymentSummary paymentSummary={paymentSummary}/>
+                    <CheckoutPaymentSummary paymentSummary={paymentSummary} fatchAppData={fatchAppData}/>
                 </div>
             </div>
 
